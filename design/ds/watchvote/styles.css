@@ -1,0 +1,7 @@
+/* WatchVote Design System — global CSS entry point.
+   Consumers link this one file. Keep it as @import lines only. */
+
+@import './tokens/fonts.css';
+@import './tokens/fig-tokens.css';
+@import './tokens/typography.css';
+@import './tokens/spacing.css';

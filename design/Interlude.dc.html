@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rubis Awards · Between phases</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/watchvote/styles.css">
+<link rel="stylesheet" href="ds/watchvote/tokens/fonts.css">
+<link rel="stylesheet" href="ds/watchvote/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/watchvote/tokens/typography.css">
+<link rel="stylesheet" href="ds/watchvote/tokens/spacing.css">
+<script src="ds/watchvote/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; min-height: 100%; background: var(--bg-whisper); font-family: var(--font-sans); color: var(--text-primary)">
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.NavigationDesktop" items="{{ navItems }}" logo-base-path="/_blob/f302b050594fa27a2043ed5a4882abd9#" style="width: 100%"></x-import>
+</sc-if>
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.NavigationMobile" items="{{ navItems }}" logo-base-path="/_blob/d77a55b14c6c92c92d1063c89e3d9c1c#" style="width: 100%"></x-import>
+</sc-if>
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+<section style="position: relative; overflow: hidden; background: var(--bg-secondary); padding: 64px 24px">
+<img src="/_blob/4e84e0d9866c0ce0bd751b030da5e159" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block">
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<p style="margin: 0; font-family: var(--font-sans); font-weight: 500; font-size: 16px; line-height: 1.25; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-accent)">{{ kicker }}</p>
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: 1; color: var(--text-brand); text-wrap: balance">WatchVote Rubis Awards Edition</h1>
+<p style="margin: 8px 0 0; max-width: 720px; font-size: 18px; line-height: 1.5; color: var(--text-secondary); text-wrap: balance">{{ heroSub }}</p>
+<ol aria-label="Voting phases" style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 24px">
+<sc-if value="{{ st.notFirst }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: block; width: 48px; height: 1px; background: var(--neutral-400)"></span></sc-if>
+<div style="display: flex; align-items: center; gap: 12px; text-align: left">
+<span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{ st.bg }}; color: {{ st.fg }}; box-shadow: {{ st.ring }}; font-weight: 600; font-size: 16px">
+<sc-if value="{{ st.isDone }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{ st.notDone }}" hint-placeholder-val="{{ true }}">{{ st.n }}</sc-if>
+</span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 600; font-size: 16px; line-height: 1.2; color: {{ st.titleColor }}">{{ st.title }}</span>
+<span style="font-size: 14px; line-height: 1.3; color: var(--text-secondary)">{{ st.desc }}</span>
+</span>
+</div>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+<div style="max-width: 880px; margin: 0 auto; box-sizing: border-box; padding: 64px 24px 80px; display: flex; flex-direction: column; gap: 40px">
+<section role="status" style="background: var(--bg-primary); border-radius: 10px; box-shadow: inset 0 0 0 1px var(--border-subtle); padding: 48px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 999px; background: var(--brand-accent); color: var(--text-on-dark); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.1; color: var(--text-brand); text-wrap: balance">{{ statusTitle }}</h2>
+<p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.5; color: var(--text-secondary); text-wrap: balance">{{ statusBody }}</p>
+<div style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px">
+<div style="min-height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 20px; border-radius: 10px; background: var(--bg-secondary)">
+<span style="font-weight: 500; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-accent)">{{ dateLabel }}</span>
+<span style="font-weight: 600; font-size: 16px; color: var(--text-brand)">{{ dateValue }}</span>
+</div>
+<div style="display: flex; gap: 12px">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="primary" size="small">REMIND ME</x-import>
+<button type="button" aria-label="Share" style="all: unset; cursor: pointer; box-sizing: border-box; width: 56px; height: 56px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--brand-primary); display: flex; align-items: center; justify-content: center; color: var(--brand-primary)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"></path></g></svg></button>
+</div>
+</div>
+</section>
+<sc-if value="{{ isFinal }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: center">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="dark" size="large" icon-right="{{ true }}">DOWNLOAD YOUR VOTE CARD</x-import>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+<section style="position: relative; overflow: hidden; background: var(--bg-secondary); padding: 40px 16px 32px">
+<img src="/_blob/4e84e0d9866c0ce0bd751b030da5e159" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block">
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<p style="margin: 0; font-family: var(--font-sans); font-weight: 500; font-size: 14px; line-height: 1.25; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-accent)">{{ kicker }}</p>
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.05; color: var(--text-brand); text-wrap: balance">WatchVote Rubis Awards Edition</h1>
+<p style="margin: 4px 0 8px; font-size: 16px; line-height: 1.5; color: var(--text-secondary); text-wrap: balance">{{ heroSub }}</p>
+<ol aria-label="Voting phases" style="list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+<li style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<span style="width: 32px; height: 32px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{ st.bg }}; color: {{ st.fg }}; box-shadow: {{ st.ring }}; font-weight: 600; font-size: 14px">
+<sc-if value="{{ st.isDone }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{ st.notDone }}" hint-placeholder-val="{{ true }}">{{ st.n }}</sc-if>
+</span>
+<span style="font-weight: 600; font-size: 14px; line-height: 1.25; color: {{ st.titleColor }}">{{ st.short }}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+<div style="max-width: 880px; margin: 0 auto; box-sizing: border-box; padding: 40px 16px 64px; display: flex; flex-direction: column; gap: 40px">
+<section role="status" style="background: var(--bg-primary); border-radius: 10px; box-shadow: inset 0 0 0 1px var(--border-subtle); padding: 32px 16px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 999px; background: var(--brand-accent); color: var(--text-on-dark); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1.1; color: var(--text-brand); text-wrap: balance">{{ statusTitle }}</h2>
+<p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.5; color: var(--text-secondary); text-wrap: balance">{{ statusBody }}</p>
+<div style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px">
+<div style="min-height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 20px; border-radius: 10px; background: var(--bg-secondary)">
+<span style="font-weight: 500; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-accent)">{{ dateLabel }}</span>
+<span style="font-weight: 600; font-size: 16px; color: var(--text-brand)">{{ dateValue }}</span>
+</div>
+<div style="display: flex; gap: 12px">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="primary" size="small">REMIND ME</x-import>
+<button type="button" aria-label="Share" style="all: unset; cursor: pointer; box-sizing: border-box; width: 56px; height: 56px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--brand-primary); display: flex; align-items: center; justify-content: center; color: var(--brand-primary)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"></path></g></svg></button>
+</div>
+</div>
+</section>
+<sc-if value="{{ isFinal }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: center">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="dark" size="large" icon-right="{{ true }}">DOWNLOAD YOUR VOTE CARD</x-import>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"layout": {"editor": "enum", "options": ["desktop", "mobile"], "default": "desktop"}, "stage": {"editor": "enum", "options": ["phase1-closed", "phase2-closed"], "default": "phase1-closed"}, "$preview": {"width": 1440, "height": 1120}}'>
+const NAV = [{"label": "About Us"}, {"label": "Vote"}, {"label": "Rubis Awards Edition", "active": true}, {"label": "Past Winners"}, {"label": "Blog", "dropdown": true}, {"label": "Collector’s Choice Awards"}];
+const ROWS1 = [["Calendar & Astronomical Mechanisms", "5 picks", 1], ["Chronograph Construction", "5 picks", 1], ["Chronometric Innovation", "3 picks", 1], ["Energy & Power Management", "5 picks", 1], ["Escapement & Oscillator Innovation", "Not voted", 0], ["Excellence at Scale", "All 5 nominees advance", 0], ["Materials Innovation & Structural Engineering", "5 picks", 1], ["Mechanical Display & Indication", "5 picks", 1], ["Mechanical Function Innovation", "2 picks", 1], ["Movement Architecture & Integration", "5 picks", 1], ["Movement Finishing", "5 picks", 1], ["Striking & Acoustics", "Not voted", 0]];
+const ROWS2 = [["Calendar & Astronomical Mechanisms", "Berneron Quantième Annuel", 1], ["Chronograph Construction", "Rexhep Rexhepi (Atelier Akrivia) Chronograph Flyback", 1], ["Chronometric Innovation", "Breguet Expérimentale 1", 1], ["Energy & Power Management", "Vacheron Constantin Traditionnelle Twin Beat Perpetual Calendar 3200T/000P-H167", 1], ["Escapement & Oscillator Innovation", "Ulysse Nardin Super-Freak", 1], ["Excellence at Scale", "Rolex Perpetual Padellone, ref. 53505-0002", 1], ["Materials Innovation & Structural Engineering", "Chopard Zagato Lab One Concept 168636-3001", 1], ["Mechanical Display & Indication", "Ressence TYPE 11", 1], ["Mechanical Function Innovation", "MB&F HM12 The Guardian", 1], ["Movement Architecture & Integration", "Montres Journe Chronomètre Furtif (ref. CF)", 1], ["Movement Finishing", "Greubel Forsey Balancier QM", 1], ["Striking & Acoustics", "Not voted", 0]];
+
+function makeSteps(current) {
+  const defs = [
+    { n: '1', title: 'Phase 1 · Nominations', short: 'Nominations', desc: 'Pick 5 per category' },
+    { n: '2', title: 'Phase 2 · Final vote', short: 'Final vote', desc: 'Opens Jan 11, 2027' },
+    { n: '3', title: 'Winners', short: 'Winners', desc: 'Announced Feb 7, 2027' }
+  ];
+  return defs.map((d, i) => {
+    const step = i + 1;
+    const done = step < current, active = step === current;
+    return Object.assign({}, d, {
+      notFirst: i > 0, isDone: done, notDone: !done,
+      bg: done ? 'var(--brand-accent)' : active ? 'var(--brand-primary)' : 'transparent',
+      fg: (done || active) ? 'var(--text-on-dark)' : 'var(--text-secondary)',
+      ring: (done || active) ? 'none' : 'inset 0 0 0 1px var(--neutral-400)',
+      titleColor: (done || active) ? 'var(--text-brand)' : 'var(--text-secondary)'
+    });
+  });
+}
+
+class Component extends DCLogic {
+  renderVals() {
+    const mobile = (this.props.layout ?? 'desktop') === 'mobile';
+    const p2 = (this.props.stage ?? 'phase1-closed') === 'phase2-closed';
+    const src = p2 ? ROWS2 : ROWS1;
+    const voted = src.filter((r) => r[2]).length;
+    return {
+      isDesktop: !mobile, isMobile: mobile, navItems: NAV,
+      steps: makeSteps(p2 ? 3 : 2), isFinal: p2,
+      kicker: p2 ? 'Thank you for voting in the' : 'You’ve completed Phase 1 for the',
+      heroSub: p2 ? 'The final vote is closed. The collectors’ choice will be revealed next to the jury’s verdict.' : 'Thank you for your picks. The community’s finalists will be announced on January 11, 2027.',
+      statusTitle: p2 ? 'The final vote is closed' : 'Your nominations are complete',
+      statusBody: p2 ? 'Thank you for voting. The collectors’ winners will be announced on February 7, 2027, side by side with the Rubis Awards jury’s choices.' : 'Thank you for voting. The community’s 60 finalists, five per category, will be revealed when the final vote opens on January 11, 2027.',
+      dateLabel: p2 ? 'Winners announced' : 'Final vote opens',
+      dateValue: p2 ? 'February 7, 2027' : 'January 11, 2027',
+      ballotTitle: p2 ? 'Your final votes' : 'Your picks',
+      ballotMeta: p2 ? 'You voted in ' + voted + ' of 12 categories.' : 'You voted in ' + voted + ' of 11 open categories.',
+      rows: src.map((r, i) => ({ cat: r[0], value: r[1], done: !!r[2], tone: r[2] ? 'var(--text-primary)' : 'var(--text-secondary)', border: i ? '1px solid var(--border-subtle)' : 'none' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

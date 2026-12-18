@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rubis Awards · Phase 2 final vote</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/watchvote/styles.css">
+<link rel="stylesheet" href="ds/watchvote/tokens/fonts.css">
+<link rel="stylesheet" href="ds/watchvote/tokens/fig-tokens.css">
+<link rel="stylesheet" href="ds/watchvote/tokens/typography.css">
+<link rel="stylesheet" href="ds/watchvote/tokens/spacing.css">
+<script src="ds/watchvote/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; min-height: 100%; background: var(--bg-whisper); font-family: var(--font-sans); color: var(--text-primary)">
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.NavigationDesktop" items="{{ navItems }}" logo-base-path="/_blob/f302b050594fa27a2043ed5a4882abd9#" style="width: 100%"></x-import>
+</sc-if>
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.NavigationMobile" items="{{ navItems }}" logo-base-path="/_blob/d77a55b14c6c92c92d1063c89e3d9c1c#" style="width: 100%"></x-import>
+</sc-if>
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+<section style="position: relative; overflow: hidden; background: var(--bg-secondary); padding: 64px 24px">
+<img src="/_blob/4e84e0d9866c0ce0bd751b030da5e159" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block">
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<p style="margin: 0; font-family: var(--font-sans); font-weight: 500; font-size: 16px; line-height: 1.25; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-accent)">The final round of the</p>
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: 1; color: var(--text-brand); text-wrap: balance">WatchVote Rubis Awards Edition</h1>
+<p style="margin: 8px 0 0; max-width: 720px; font-size: 18px; line-height: 1.5; color: var(--text-secondary); text-wrap: balance">The community has chosen five finalists in each category. Cast one vote per category to name the collectors’ choice.</p>
+<ol aria-label="Voting phases" style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 24px">
+<sc-if value="{{ st.notFirst }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: block; width: 48px; height: 1px; background: var(--neutral-400)"></span></sc-if>
+<div style="display: flex; align-items: center; gap: 12px; text-align: left">
+<span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{ st.bg }}; color: {{ st.fg }}; box-shadow: {{ st.ring }}; font-weight: 600; font-size: 16px">
+<sc-if value="{{ st.isDone }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{ st.notDone }}" hint-placeholder-val="{{ true }}">{{ st.n }}</sc-if>
+</span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 600; font-size: 16px; line-height: 1.2; color: {{ st.titleColor }}">{{ st.title }}</span>
+<span style="font-size: 14px; line-height: 1.3; color: var(--text-secondary)">{{ st.desc }}</span>
+</span>
+</div>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 64px 64px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<aside aria-label="Categories" style="flex: 0 0 288px; width: 288px; position: sticky; top: 24px; align-self: flex-start; display: flex; flex-direction: column; gap: 16px">
+<div style="background: var(--bg-primary); border-radius: 10px; box-shadow: inset 0 0 0 1px var(--border-subtle); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-accent)">Your progress</span>
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.25; color: var(--text-brand)">{{ progressLabel }}</span>
+<div aria-hidden="true" style="height: 8px; border-radius: 999px; background: var(--bg-secondary); overflow: hidden"><div style="height: 8px; width: {{ progressPct }}; background: var(--brand-accent); border-radius: 999px"></div></div>
+</div>
+<nav aria-label="Category list" style="display: flex; flex-direction: column; gap: 0">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="12">
+<button type="button" aria-label="{{ c.aria }}" onClick="{{ c.go }}" style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 6px 8px; border-radius: 6px; background: {{ c.bg }}">
+<span aria-hidden="true" title="{{ c.statusLabel }}" style="width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; display: flex">
+<sc-if value="{{ c.isDone }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" style="fill: var(--brand-accent)"></circle><path d="M4.6 8.2l2.2 2.2 4.6-4.8" style="fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"></path></svg></sc-if>
+<sc-if value="{{ c.isPartial }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" style="fill: none; stroke: var(--neutral-400); stroke-width: 1.5"></circle><circle cx="8" cy="8" r="6.5" transform="rotate(-90 8 8)" stroke-dasharray="{{ c.dash }}" style="fill: none; stroke: var(--brand-accent); stroke-width: 3"></circle></svg></sc-if>
+<sc-if value="{{ c.isAuto }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 4l4 4-4 4M9 4l4 4-4 4" style="fill: none; stroke: var(--text-secondary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"></path></svg></sc-if>
+<sc-if value="{{ c.isEmpty }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" style="fill: none; stroke: var(--neutral-400); stroke-width: 1.5"></circle></svg></sc-if>
+</span>
+<span style="flex: 1 1 auto; min-width: 0; font-size: 15px; line-height: 1.35; font-weight: {{ c.weight }}; color: var(--text-brand)">{{ c.name }}</span>
+</button>
+</sc-for>
+</nav>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<header style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle)">
+<span style="font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-accent)">Category {{ catNum }} of 12</span>
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.1; color: var(--text-brand); text-wrap: balance">{{ catName }}</h2>
+</header>
+<sc-if value="{{ showNotice }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="margin: 0; display: flex; align-items: center; gap: 16px; padding: 16px 24px; border-radius: 10px; background: var(--bg-primary); box-shadow: inset 0 0 0 1px var(--border-subtle)">
+<span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; background: var(--brand-accent); color: var(--text-on-dark); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span style="font-size: 16px; line-height: 1.5; color: var(--text-primary); text-wrap: pretty">{{ noticeText }}</span>
+</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="8">
+<article style="background: var(--bg-primary); border-radius: 10px; box-shadow: {{ item.ring }}; padding: 16px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="position: relative; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; background: var(--bg-primary)">
+<sc-if value="{{ item.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ item.img }}" alt="{{ item.alt }}" style="width: 100%; height: 100%; object-fit: contain; display: block"></sc-if>
+<sc-if value="{{ item.noImg }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg-whisper); color: var(--neutral-400)">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Icon" name="IconWatch" size="{{ 56 }}"></x-import>
+</div>
+</sc-if>
+
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; text-align: center; flex-grow: 1">
+<span style="font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 16px; line-height: 1.25; color: var(--text-accent)">{{ item.brand }}</span>
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.25; color: var(--text-brand); text-wrap: balance">{{ item.model }}</span>
+</div>
+<sc-if value="{{ item.showBtn }}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="{{ item.variant }}" size="small" disabled="{{ item.disabled }}" on-click="{{ item.toggle }}">{{ item.label }}</x-import>
+</sc-if>
+<sc-if value="{{ item.picked }}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 56px; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--brand-primary); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 16px; line-height: 1.2; text-align: center; color: var(--brand-primary)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ pickedLabel }}</span></div>
+</sc-if>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ showBar }}" hint-placeholder-val="{{ true }}">
+<div style="position: sticky; bottom: 24px; z-index: 5; display: flex; align-items: center; gap: 24px; padding: 16px 16px 16px 24px; border-radius: 10px; background: var(--bg-primary); box-shadow: inset 0 0 0 1px var(--border-subtle), 0 8px 24px rgba(0,0,0,0.10)">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto">
+<span style="font-weight: 600; font-size: 18px; line-height: 1.25; color: var(--text-brand); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ barTitle }}</span>
+<span style="font-size: 14px; line-height: 1.3; color: var(--text-secondary)">{{ barHint }}</span>
+</div>
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="primary" size="small" disabled="{{ cantSubmit }}" on-click="{{ openModal }}">{{ submitLabel }}</x-import>
+</div>
+</sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="outline" size="small" on-click="{{ prev }}">PREVIOUS</x-import></sc-if>
+<sc-if value="{{ noPrev }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="dark" size="small" icon-right="{{ true }}" on-click="{{ next }}">NEXT CATEGORY</x-import>
+</div>
+</main>
+</div>
+</sc-if>
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+<section style="position: relative; overflow: hidden; background: var(--bg-secondary); padding: 40px 16px 32px">
+<img src="/_blob/4e84e0d9866c0ce0bd751b030da5e159" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block">
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<p style="margin: 0; font-family: var(--font-sans); font-weight: 500; font-size: 14px; line-height: 1.25; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-accent)">The final round of the</p>
+<h1 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.05; color: var(--text-brand); text-wrap: balance">WatchVote Rubis Awards Edition</h1>
+<p style="margin: 4px 0 8px; font-size: 16px; line-height: 1.5; color: var(--text-secondary); text-wrap: balance">Five finalists remain in each category. Cast one vote per category to name the collectors’ choice.</p>
+<ol aria-label="Voting phases" style="list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+<li style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<span style="width: 32px; height: 32px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{ st.bg }}; color: {{ st.fg }}; box-shadow: {{ st.ring }}; font-weight: 600; font-size: 14px">
+<sc-if value="{{ st.isDone }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{ st.notDone }}" hint-placeholder-val="{{ true }}">{{ st.n }}</sc-if>
+</span>
+<span style="font-weight: 600; font-size: 14px; line-height: 1.25; color: {{ st.titleColor }}">{{ st.short }}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+<div style="position: relative; display: flex; flex-direction: column; gap: 24px; padding-bottom: 40px">
+<div style="position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 8px; background: var(--bg-primary); box-shadow: 0 1px 0 var(--border-subtle)">
+<button type="button" aria-label="Previous category" onClick="{{ prev }}" style="all: unset; cursor: pointer; width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--brand-primary)"><x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Icon" name="IconArrowLeft" size="{{ 24 }}"></x-import></button>
+<button type="button" aria-label="Choose a category" onClick="{{ openSheet }}" style="all: unset; cursor: pointer; box-sizing: border-box; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 8px; background: var(--bg-whisper); box-shadow: inset 0 0 0 1px var(--border-subtle)">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto">
+<span style="font-weight: 500; font-size: 14px; line-height: 1.2; color: var(--text-accent)">{{ catCounter }}</span>
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.2; color: var(--text-brand); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ catName }}</span>
+</span>
+<span style="color: var(--brand-primary); display: flex"><x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Icon" name="IconChevronDown" size="{{ 20 }}"></x-import></span>
+</button>
+<button type="button" aria-label="Next category" onClick="{{ next }}" style="all: unset; cursor: pointer; width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--brand-primary)"><x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Icon" name="IconArrowRight" size="{{ 24 }}"></x-import></button>
+</div>
+<header style="display: flex; flex-direction: column; gap: 8px; padding: 0 16px">
+<h2 style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1.1; color: var(--text-brand); text-wrap: balance">{{ catName }}</h2>
+</header>
+<sc-if value="{{ showNotice }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="margin: 0 16px; display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 10px; background: var(--bg-primary); box-shadow: inset 0 0 0 1px var(--border-subtle)">
+<span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; background: var(--brand-accent); color: var(--text-on-dark); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span style="font-size: 16px; line-height: 1.5; color: var(--text-primary); text-wrap: pretty">{{ noticeText }}</span>
+</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 0 16px">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="8">
+<article style="background: var(--bg-primary); border-radius: 10px; box-shadow: {{ item.ring }}; padding: 12px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="position: relative; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; background: var(--bg-primary)">
+<sc-if value="{{ item.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ item.img }}" alt="{{ item.alt }}" style="width: 100%; height: 100%; object-fit: contain; display: block"></sc-if>
+<sc-if value="{{ item.noImg }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg-whisper); color: var(--neutral-400)">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Icon" name="IconWatch" size="{{ 40 }}"></x-import>
+</div>
+</sc-if>
+
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; text-align: center; flex-grow: 1">
+<span style="font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 14px; line-height: 1.25; color: var(--text-accent)">{{ item.brand }}</span>
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.25; color: var(--text-brand); text-wrap: balance">{{ item.model }}</span>
+</div>
+<sc-if value="{{ item.showBtn }}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="{{ item.variant }}" size="small" disabled="{{ item.disabled }}" on-click="{{ item.toggle }}">{{ item.label }}</x-import>
+</sc-if>
+<sc-if value="{{ item.picked }}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 56px; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--brand-primary); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-size: 14px; line-height: 1.2; text-align: center; color: var(--brand-primary)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{ pickedLabel }}</span></div>
+</sc-if>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ showBar }}" hint-placeholder-val="{{ true }}">
+<div style="position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-primary); box-shadow: 0 -1px 0 var(--border-subtle), 0 -8px 24px rgba(0,0,0,0.08)">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto">
+<span style="font-weight: 600; font-size: 16px; line-height: 1.25; color: var(--text-brand); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ barTitle }}</span>
+<span style="font-size: 14px; line-height: 1.3; color: var(--text-secondary)">{{ barHint }}</span>
+</div>
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="primary" size="small" disabled="{{ cantSubmit }}" on-click="{{ openModal }}">{{ submitShort }}</x-import>
+</div>
+</sc-if>
+<div style="padding: 0 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="outline" size="small" on-click="{{ prev }}">PREVIOUS</x-import></sc-if>
+<sc-if value="{{ noPrev }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="dark" size="small" icon-right="{{ true }}" on-click="{{ next }}">NEXT CATEGORY</x-import>
+</div>
+</div>
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 40; background: rgba(14,21,42,0.55); display: flex; align-items: flex-end">
+<div role="dialog" aria-modal="true" aria-label="Categories" style="width: 100%; max-height: 85%; overflow: auto; box-sizing: border-box; background: var(--bg-primary); border-radius: 16px 16px 0 0; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0">
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.2; color: var(--text-brand)">Categories</span>
+<span style="font-size: 14px; color: var(--text-secondary)">{{ progressLabel }}</span>
+</span>
+<button type="button" aria-label="Close" onClick="{{ closeSheet }}" style="all: unset; cursor: pointer; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--brand-primary)"><x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Icon" name="IconClose" size="{{ 24 }}"></x-import></button>
+</div>
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="12">
+<button type="button" aria-label="{{ c.aria }}" onClick="{{ c.go }}" style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: flex-start; gap: 8px; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 6px; background: {{ c.bg }}">
+<span aria-hidden="true" title="{{ c.statusLabel }}" style="width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; display: flex">
+<sc-if value="{{ c.isDone }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" style="fill: var(--brand-accent)"></circle><path d="M4.6 8.2l2.2 2.2 4.6-4.8" style="fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"></path></svg></sc-if>
+<sc-if value="{{ c.isPartial }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" style="fill: none; stroke: var(--neutral-400); stroke-width: 1.5"></circle><circle cx="8" cy="8" r="6.5" transform="rotate(-90 8 8)" stroke-dasharray="{{ c.dash }}" style="fill: none; stroke: var(--brand-accent); stroke-width: 3"></circle></svg></sc-if>
+<sc-if value="{{ c.isAuto }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 4l4 4-4 4M9 4l4 4-4 4" style="fill: none; stroke: var(--text-secondary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"></path></svg></sc-if>
+<sc-if value="{{ c.isEmpty }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" style="fill: none; stroke: var(--neutral-400); stroke-width: 1.5"></circle></svg></sc-if>
+</span>
+<span style="flex: 1 1 auto; min-width: 0; font-size: 16px; line-height: 1.35; font-weight: {{ c.weight }}; color: var(--text-brand)">{{ c.name }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 50; background: rgba(14,21,42,0.55); display: flex; align-items: {{ modalAlign }}; justify-content: center; padding: {{ modalPad }}; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="confirm-title" style="width: 100%; max-width: 560px; box-sizing: border-box; background: var(--bg-primary); border-radius: {{ modalRadius }}; padding: {{ modalInner }}; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 id="confirm-title" style="margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1.15; color: var(--text-brand); text-wrap: balance">{{ modalTitle }}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--text-secondary); text-wrap: pretty">{{ modalBody }}</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--border-subtle)">
+<sc-for list="{{ pickList }}" as="p" hint-placeholder-count="5">
+<li style="display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-top: {{ p.border }}">
+<span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 999px; background: var(--brand-accent); color: var(--text-on-dark); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px">{{ p.num }}</span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 14px; color: var(--text-accent)">{{ p.brand }}</span>
+<span style="font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.25; color: var(--text-brand)">{{ p.model }}</span>
+</span>
+</li>
+</sc-for>
+</ol>
+<div style="display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap">
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="outline" size="small" on-click="{{ closeModal }}">KEEP EDITING</x-import>
+<x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="primary" size="small" on-click="{{ confirm }}">{{ confirmLabel }}</x-import>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: {{ toastBottom }}; transform: translateX(-50%); z-index: 45; width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 12px 12px 12px 20px; border-radius: 10px; background: var(--brand-primary); color: var(--text-on-dark); box-shadow: 0 8px 24px rgba(0,0,0,0.20)">
+<span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 999px; background: var(--brand-accent); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span style="font-size: 16px; line-height: 1.4; text-wrap: pretty">{{ toastText }}</span>
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Button" variant="light" size="small" icon-right="{{ true }}" on-click="{{ next }}">NEXT</x-import></sc-if>
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Next category" onClick="{{ next }}" style="all: unset; cursor: pointer; box-sizing: border-box; width: 44px; height: 44px; flex-shrink: 0; border-radius: 8px; background: var(--neutral-white, #fff); color: var(--brand-primary); display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Icon" name="IconArrowRight" size="{{ 20 }}"></x-import></button></sc-if>
+<button type="button" aria-label="Dismiss" onClick="{{ closeToast }}" style="all: unset; cursor: pointer; width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--text-on-dark)"><x-import component-from-global-scope="WatchVoteDesignSystem_c234e6.Icon" name="IconClose" size="{{ 20 }}"></x-import></button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"layout": {"editor": "enum", "options": ["desktop", "mobile"], "default": "desktop"}, "demo": {"editor": "enum", "options": ["browsing", "confirm", "submitted", "categories"], "default": "browsing"}, "$preview": {"width": 1440, "height": 2100}}'>
+const CATS = [{"id": "cal", "name": "Calendar & Astronomical Mechanisms", "auto": false, "items": [["A. Lange & Soehne", "Saxonia Annual Calendar 36 mm (331.026)"], ["Audemars Piguet", "150 Heritage"], ["Berneron", "Quantième Annuel"], ["Patek Philippe", "Celestial Sunrise and Sunset 6105G-001"], ["Vacheron Constantin", "Métiers d’Art Tribute to the Quest of Time 7200A/000G-H103"]]}, {"id": "chrono", "name": "Chronograph Construction", "auto": false, "items": [["Atelier de Chronométrie (AdC)", "AdC29"], ["Audemars Piguet", "Royal Oak Jumbo Extra-Thin Selfwinding Flying Tourbillon Chronograph RD#5 150th Anniversary"], ["Parmigiani Fleurier", "Tonda PF Chronographe Mystérieux"], ["Rexhep Rexhepi (Atelier Akrivia)", "Chronograph Flyback"], ["TAG Heuer", "Monaco Evergraph"]]}, {"id": "chronometric", "name": "Chronometric Innovation", "auto": false, "items": [["Armin Strom", "Mirrored Force Resonance Zeitgeist 1665"], ["Blancpain", "Carrousel Incliné"], ["Breguet", "Expérimentale 1"], ["David Candaux Horlogerie Créative", "DC12 MaveriK"], ["Horage", "Revolution 3 MicroReg"]]}, {"id": "energy", "name": "Energy & Power Management", "auto": false, "items": [["Breguet", "Expérimentale 1"], ["Ferdinand Berthoud", "Chronomètre FB 2TV.1"], ["Louis Vuitton × De Bethune", "LVDB-03 Sympathique Louis Varius, complete clock and wristwatch set"], ["Parmigiani Fleurier", "Carillon Tourbillon Anniversaire"], ["Vacheron Constantin", "Traditionnelle Twin Beat Perpetual Calendar 3200T/000P-H167"]]}, {"id": "escapement", "name": "Escapement & Oscillator Innovation", "auto": false, "items": [["Arnold & Son", "Constant Force Tourbillon 11"], ["Breguet", "Expérimentale 1"], ["Dominique Renaud", "Pulse60"], ["Jaeger-LeCoultre", "Master Hybris Inventiva Gyrotourbillon à Stratosphère Q5306480"], ["Ulysse Nardin", "Super-Freak"]]}, {"id": "scale", "name": "Excellence at Scale", "auto": false, "items": [["Bvlgari", "Octo Finissimo 37 Satin-Polished Titanium"], ["Frédérique Constant", "Classic Worldtimer Manufacture FC-719"], ["Rolex", "Perpetual Padellone, ref. 53505-0002"], ["Rolex", "Yacht-Master II, ref. 126680-0001, calibre 4162"], ["TAG Heuer", "Monaco Evergraph"]]}, {"id": "materials", "name": "Materials Innovation & Structural Engineering", "auto": false, "items": [["Behrens", "Pupil Ultralight 8G (LMGH)"], ["Bianchet SA", "Tonneau UltraFino Black Ceramic"], ["Chopard", "Zagato Lab One Concept 168636-3001"], ["Richard Mille", "RM 41-01 Tourbillon Soccer, Red Carmin Basalt TPT"], ["Zenith Watches", "Chronomaster Sport Skeleton, steel with ZENCLASP"]]}, {"id": "display", "name": "Mechanical Display & Indication", "auto": false, "items": [["Audemars Piguet", "Neo Frame Jumping Hour"], ["Czapek & Cie.", "Time Jumper"], ["Konstantin Chaykin", "ThinKing Mystery"], ["Ressence", "TYPE 11"], ["Urwerk", "UR-300 Time Quantum"]]}, {"id": "function", "name": "Mechanical Function Innovation", "auto": false, "items": [["Audemars Piguet", "150 Heritage"], ["MB&F", "HM12 The Guardian"], ["Minerva", "The Unveiled Crownless"], ["Patek Philippe", "The Crow and the Fox 5249R-001"], ["Xhevdet Rexhepi", "Minute Inerte"]]}, {"id": "architecture", "name": "Movement Architecture & Integration", "auto": false, "items": [["A. Lange & Soehne", "Saxonia Annual Calendar 36 mm (331.026)"], ["Bvlgari", "Octo Finissimo 37 Satin-Polished Titanium"], ["Laurent Ferrier", "Sport Traveller Slate Grey"], ["Montres Journe", "Chronomètre Furtif (ref. CF)"], ["Patek Philippe", "Cubitus Perpetual Calendar Skeleton"]]}, {"id": "finishing", "name": "Movement Finishing", "auto": false, "items": [["1776 Atelier", "Liberty 250"], ["Atelier de Chronométrie (AdC)", "AdC29"], ["Credor", "Goldfeather Tourbillon Engraved"], ["Daniel Roth", "Extra Plat Rose Gold Skeleton"], ["Greubel Forsey", "Balancier QM"]]}, {"id": "striking", "name": "Striking & Acoustics", "auto": false, "items": [["Armin Strom", "Minute Repeater Resonance 12:59"], ["Blancpain", "Grande Double Sonnerie"], ["Chopard", "L.U.C Grand Strike"], ["Jaeger-LeCoultre", "Duomètre Grande Complication à Grande Sonnerie Q603H480"], ["Patek Philippe", "Chiming Alarm (5322G-001)"]]}];
+const LIMIT = 1;
+const PHASE = 2;
+const NAV = [{"label": "About Us"}, {"label": "Vote"}, {"label": "Rubis Awards Edition", "active": true}, {"label": "Past Winners"}, {"label": "Blog", "dropdown": true}, {"label": "Collector’s Choice Awards"}];
+
+function makeSteps(current) {
+  const defs = [
+    { n: '1', title: 'Phase 1 · Nominations', short: 'Nominations', desc: 'Pick 5 per category' },
+    { n: '2', title: 'Phase 2 · Final vote', short: 'Final vote', desc: 'Opens Jan 11, 2027' },
+    { n: '3', title: 'Winners', short: 'Winners', desc: 'Announced Feb 7, 2027' }
+  ];
+  return defs.map((d, i) => {
+    const step = i + 1;
+    const done = step < current, active = step === current;
+    return Object.assign({}, d, {
+      notFirst: i > 0, isDone: done, notDone: !done,
+      bg: done ? 'var(--brand-accent)' : active ? 'var(--brand-primary)' : 'transparent',
+      fg: (done || active) ? 'var(--text-on-dark)' : 'var(--text-secondary)',
+      ring: (done || active) ? 'none' : 'inset 0 0 0 1px var(--neutral-400)',
+      titleColor: (done || active) ? 'var(--text-brand)' : 'var(--text-secondary)'
+    });
+  });
+}
+
+class Component extends DCLogic {
+  seed() {
+    const demo = this.props.demo ?? 'browsing';
+    const s = { active: 2, picks: { cal: [2], chrono: [3], chronometric: [2] }, submitted: { cal: true, chrono: true }, modal: false, toast: null, sheet: false };
+    if (demo === 'confirm') { s.modal = true; }
+    if (demo === 'submitted') { s.submitted.chronometric = true; s.toast = 'chronometric'; }
+    if (demo === 'categories') { s.sheet = true; }
+    return s;
+  }
+  S() { return Object.assign(this.seed(), this.state || {}); }
+  put(p) { this.setState(Object.assign({}, this.S(), p)); }
+  renderVals() {
+    const self = this;
+    const s = this.S();
+    const mobile = (this.props.layout ?? 'desktop') === 'mobile';
+    const ci = s.active;
+    const cat = CATS[ci];
+    const picks = s.picks[cat.id] || [];
+    const n = picks.length;
+    const done = !!s.submitted[cat.id];
+    const auto = cat.auto;
+    const full = n >= LIMIT;
+    const toggle = (i) => {
+      const st = self.S();
+      const cur = (st.picks[cat.id] || []).slice();
+      const k = cur.indexOf(i);
+      if (k >= 0) cur.splice(k, 1);
+      else if (LIMIT === 1) cur.splice(0, cur.length, i);
+      else if (cur.length < LIMIT) cur.push(i);
+      const np = Object.assign({}, st.picks); np[cat.id] = cur;
+      self.put({ picks: np });
+    };
+    const items = cat.items.map((w, i) => {
+      const k = picks.indexOf(i), sel = k >= 0, live = !done && !auto;
+      return {
+        brand: w[0], model: w[1], alt: w[0] + ' ' + w[1], img: w[2] || '', hasImg: !!w[2], noImg: !w[2],
+        selected: sel && live, picked: sel && done, order: String(k + 1), showBtn: live,
+        label: sel ? 'YOUR CHOICE' : (mobile ? 'VOTE' : 'VOTE FOR THIS WATCH'), variant: sel ? 'primary' : 'dark',
+        disabled: live && !sel && full && LIMIT > 1, toggle: () => toggle(i),
+        ring: sel && !auto ? 'inset 0 0 0 2px var(--brand-accent)' : 'inset 0 0 0 1px var(--border-subtle)'
+      };
+    });
+    const C = 40.84;
+    const lab = PHASE === 1 ? { done: 'Done', partial: 'In progress', auto: 'All advance', empty: 'Not started' } : { done: 'Voted', partial: 'Selected', auto: '', empty: 'Not voted' };
+    const stat = (kind, frac) => ({ isDone: kind === 'done', isPartial: kind === 'partial', isAuto: kind === 'auto', isEmpty: kind === 'empty',
+      dash: (C * Math.max(frac, 0.12)).toFixed(2) + ' ' + C, statusLabel: lab[kind] });
+    const cats = CATS.map((c, i) => {
+      const sub = !!s.submitted[c.id], cn = (s.picks[c.id] || []).length, act = i === ci;
+      const kind = c.auto ? 'auto' : sub ? 'done' : cn ? 'partial' : 'empty';
+      const st = stat(kind, cn / LIMIT);
+      return Object.assign(st, { name: c.name, aria: c.name + ', ' + st.statusLabel + (kind === 'partial' && LIMIT > 1 ? ' (' + cn + ' of 5)' : ''),
+        bg: act ? 'var(--bg-secondary)' : 'transparent', weight: act ? 600 : 400,
+        go: () => self.put({ active: i, sheet: false }) });
+    });
+    const legend = (PHASE === 1 ? [['done', 1], ['partial', 0.6], ['auto', 0]] : [['done', 1], ['partial', 1], ['empty', 0]]).map((k) => stat(k[0], k[1]));
+    const completed = CATS.filter((c) => c.auto || s.submitted[c.id]).length;
+    let hint;
+    if (PHASE === 1) {
+      hint = auto ? 'All 5 nominees go straight to the final, so there is nothing to pick here.'
+        : done ? 'Your picks are in. Thank you.'
+        : n === 0 ? 'Pick the 5 watches that deserve a place in the final.'
+        : full ? 'Limit reached. Deselect a watch to swap it.'
+        : 'Pick ' + (LIMIT - n) + ' more to submit.';
+    } else {
+      hint = done ? 'Your vote is in. Thank you.' : n === 0 ? 'Choose the one watch you believe should win.' : 'Confirm to lock in your vote.';
+    }
+    const chosen = n ? cat.items[picks[0]] : null;
+    const tcat = s.toast ? CATS.find((c) => c.id === s.toast) : null;
+    const nextI = (ci + 1) % CATS.length;
+    return {
+      isDesktop: !mobile, isMobile: mobile, navItems: NAV,
+      steps: makeSteps(PHASE),
+      cats, legend, items, progressLabel: completed + ' of 12 categories',
+      progressPct: Math.round((completed / 12) * 100) + '%',
+      catNum: String(ci + 1), catName: cat.name, catCounter: 'Category ' + (ci + 1) + ' of 12',
+      catMeta: cat.items.length + (PHASE === 1 ? ' nominees' : ' finalists') + ' · ' + hint,
+      showNotice: done || auto,
+      noticeText: auto ? 'This category has exactly 5 nominees, so all of them advance to the final vote.'
+        : PHASE === 1 ? 'Your ' + n + ' picks for ' + cat.name + ' are in. Thank you for voting.'
+        : 'Your vote for ' + cat.name + ' is in. Winners are announced on February 7, 2027.',
+      pickedLabel: 'THANKS FOR YOUR VOTE',
+      showBar: !done && !auto,
+      barTitle: PHASE === 1 ? n + ' of 5 selected' : (chosen ? chosen[0] + ' ' + chosen[1] : 'No watch selected yet'),
+      barHint: PHASE === 1 ? (full ? 'Ready to submit.' : (LIMIT - n) + ' more to go. Pick exactly 5 to submit.') : (chosen ? 'Your choice for ' + cat.name : 'Select one of the five finalists.'),
+      cantSubmit: PHASE === 1 ? n < LIMIT : n === 0,
+      submitLabel: PHASE === 1 ? 'SUBMIT MY PICKS' : 'CONFIRM MY VOTE',
+      submitShort: PHASE === 1 ? 'SUBMIT' : 'CONFIRM',
+      openModal: () => self.put({ modal: true }),
+      closeModal: () => self.put({ modal: false }),
+      confirm: () => {
+        const st = self.S(); const sb = Object.assign({}, st.submitted); sb[cat.id] = true;
+        const allDone = CATS.every((c) => c.auto || sb[c.id]);
+        self.put({ modal: false, submitted: sb, toast: allDone ? null : cat.id });
+        // Every category voted: the published prototype moves on to the closing screen.
+        if (allDone && typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('watchvote:navigate', { detail: { screen: PHASE === 1 ? 'nominations-complete' : 'final-vote-closed' } }));
+      },
+      modalOpen: !!s.modal && n > 0,
+      modalTitle: PHASE === 1 ? 'Submit your ' + n + (n === 1 ? ' pick?' : ' picks?') : 'Confirm your vote?',
+      modalBody: PHASE === 1 ? 'These are your picks for ' + cat.name + '. Once submitted, they can’t be changed.' : 'This is your vote for ' + cat.name + '. Once confirmed, it can’t be changed.',
+      confirmLabel: PHASE === 1 ? 'SUBMIT PICKS' : 'CONFIRM VOTE',
+      pickList: picks.map((i, k) => ({ num: String(k + 1), brand: cat.items[i][0], model: cat.items[i][1], border: k ? '1px solid var(--border-subtle)' : 'none' })),
+      modalAlign: mobile ? 'flex-end' : 'center', modalPad: mobile ? '0' : '24px',
+      modalRadius: mobile ? '16px 16px 0 0' : '16px', modalInner: mobile ? '24px 16px 32px' : '40px',
+      toastOpen: !!tcat,
+      toastText: tcat ? (PHASE === 1 ? 'Your picks for ' + tcat.name + ' are in.' : 'Your vote for ' + tcat.name + ' is in.') : '',
+      toastBottom: mobile ? '16px' : '32px',
+      closeToast: () => self.put({ toast: null }),
+      hasPrev: ci > 0, noPrev: ci === 0,
+      prev: () => self.put({ active: Math.max(0, ci - 1), toast: null }),
+      next: () => self.put({ active: nextI, toast: null }),
+      sheetOpen: mobile && !!s.sheet,
+      openSheet: () => self.put({ sheet: true }),
+      closeSheet: () => self.put({ sheet: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

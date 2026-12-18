@@ -1,0 +1,53 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --bg-inverse: var(--navy-900); /* @kind color */
+  --bg-primary: var(--neutral-white); /* @kind color */
+  --bg-secondary: var(--warm-500); /* @kind color */
+  --bg-subtle: var(--warm-200); /* @kind color */
+  --bg-tertiary: var(--warm-600); /* @kind color */
+  --bg-whisper: var(--warm-100); /* @kind color */
+  --border-accent: var(--bronze-700); /* @kind color */
+  --border-brand: var(--navy-900); /* @kind color */
+  --border-default: var(--neutral-200); /* @kind color */
+  --border-strong: var(--neutral-700); /* @kind color */
+  --border-subtle: var(--warm-400); /* @kind color */
+  --brand-accent-muted: var(--bronze-700-80); /* @kind color */
+  --brand-accent: var(--bronze-700); /* @kind color */
+  --brand-primary: var(--navy-900); /* @kind color */
+  --bronze-700-80: rgba(133,85,33,0.8); /* @kind color */
+  --bronze-700: rgb(133,85,33); /* @kind color */
+  --feedback-error-bg: var(--red-100); /* @kind color */
+  --feedback-error-default: var(--red-500); /* @kind color */
+  --feedback-error-text: var(--red-900); /* @kind color */
+  --feedback-success-bg: var(--green-100); /* @kind color */
+  --feedback-success-default: var(--green-500); /* @kind color */
+  --feedback-success-text: var(--green-900); /* @kind color */
+  --green-100: rgb(219,240,226); /* @kind color */
+  --green-400: rgb(118,193,70); /* @kind color */
+  --green-500: rgb(86,188,121); /* @kind color */
+  --green-900: rgb(24,122,58); /* @kind color */
+  --navy-900: rgb(14,21,42); /* @kind color */
+  --neutral-200: rgb(217,217,217); /* @kind color */
+  --neutral-400: rgb(171,162,152); /* @kind color */
+  --neutral-700: rgb(79,79,79); /* @kind color */
+  --neutral-900: rgb(34,34,34); /* @kind color */
+  --neutral-black: rgb(0,0,0); /* @kind color */
+  --neutral-white: rgb(255,255,255); /* @kind color */
+  --red-100: rgb(247,212,214); /* @kind color */
+  --red-500: rgb(193,39,45); /* @kind color */
+  --red-900: rgb(187,34,40); /* @kind color */
+  --text-accent: var(--bronze-700); /* @kind color */
+  --text-brand: var(--navy-900); /* @kind color */
+  --text-muted: var(--neutral-400); /* @kind color */
+  --text-on-dark: var(--neutral-white); /* @kind color */
+  --text-primary: var(--neutral-900); /* @kind color */
+  --text-secondary: var(--neutral-700); /* @kind color */
+  --warm-100: rgb(251,248,243); /* @kind color */
+  --warm-200: rgb(248,243,239); /* @kind color */
+  --warm-300: rgb(245,240,236); /* @kind color */
+  --warm-400: rgb(235,231,228); /* @kind color */
+  --warm-500: rgb(237,230,223); /* @kind color */
+  --warm-600: rgb(235,220,203); /* @kind color */
+}

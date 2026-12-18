@@ -1,0 +1,199 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-18T16:03:32Z"
+ },
+ "title": "WatchVote · Rubis Awards",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3090,
+   "title": "1 · Phase 1 · Nominations",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Phase1-Confirm.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1024,
+   "title": "1a · Phase 1 · Confirm picks",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Phase1-Submitted.dc.html": {
+   "x": 1520,
+   "y": 1144,
+   "w": 1440,
+   "h": 1024,
+   "title": "1b · Phase 1 · Picks submitted",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Interlude.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1120,
+   "title": "2 · Phase 1 · Nominations complete",
+   "expand": "fill"
+  },
+  "Interlude-Final.dc.html": {
+   "x": 3040,
+   "y": 1240,
+   "w": 1440,
+   "h": 1230,
+   "title": "4 · After final vote · Voting closed",
+   "expand": "fill"
+  },
+  "Phase2.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 2100,
+   "title": "3 · Phase 2 · Final vote",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Winners.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 4640,
+   "title": "5 · Winners · WatchVote vs Rubis Awards jury",
+   "expand": "fill"
+  },
+  "VoteCard.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "title": "4a · Vote card download · 1080×1920"
+  },
+  "Phase1-Mobile.dc.html": {
+   "x": 0,
+   "y": 5100,
+   "w": 390,
+   "h": 2660,
+   "title": "1 · Phase 1 · Mobile",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Phase1-Confirm-Mobile.dc.html": {
+   "x": 470,
+   "y": 5100,
+   "w": 390,
+   "h": 844,
+   "title": "1a · Confirm · Mobile",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Phase1-Categories-Mobile.dc.html": {
+   "x": 940,
+   "y": 5100,
+   "w": 390,
+   "h": 844,
+   "title": "1c · Category picker · Mobile",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Interlude-Mobile.dc.html": {
+   "x": 3040,
+   "y": 5100,
+   "w": 390,
+   "h": 970,
+   "title": "2 · Between phases · Mobile",
+   "expand": "fill"
+  },
+  "Phase2-Mobile.dc.html": {
+   "x": 4560,
+   "y": 5100,
+   "w": 390,
+   "h": 1830,
+   "title": "3 · Phase 2 · Mobile",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Winners-Mobile.dc.html": {
+   "x": 6080,
+   "y": 5100,
+   "w": 390,
+   "h": 5470,
+   "title": "5 · Winners · Mobile",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Phase1-Confirm.dc.html",
+  "Phase1-Submitted.dc.html",
+  "Interlude.dc.html",
+  "Interlude-Final.dc.html",
+  "Phase2.dc.html",
+  "Winners.dc.html",
+  "VoteCard.dc.html",
+  "Phase1-Mobile.dc.html",
+  "Phase1-Confirm-Mobile.dc.html",
+  "Phase1-Categories-Mobile.dc.html",
+  "Interlude-Mobile.dc.html",
+  "Phase2-Mobile.dc.html",
+  "Winners-Mobile.dc.html"
+ ],
+ "notes": {
+  "tDesk": {
+   "x": 0,
+   "y": -320,
+   "text": "Rubis Awards · Desktop",
+   "kind": "title1",
+   "maxW": 8680
+  },
+  "tMob": {
+   "x": 0,
+   "y": 4780,
+   "text": "Rubis Awards · Mobile",
+   "kind": "title1",
+   "maxW": 8680
+  },
+  "n1": {
+   "x": -560,
+   "y": 0,
+   "w": 440,
+   "fill": "orange",
+   "size": "m",
+   "text": "Watch photos: square 1:1, white background, JPG or WebP. Each watch accepts an image URL in its data (third value after brand and model); without one, the card shows the watch placeholder."
+  },
+  "n2": {
+   "x": -560,
+   "y": 680,
+   "w": 440,
+   "fill": "blue",
+   "size": "m",
+   "text": "Sample content: Phase 2 finalists and both sets of winners are examples picked from the real nominee list. Final vote opens January 11, 2027. Winners are announced February 7, 2027. The Phase 1 closing date is still open."
+  },
+  "n3": {
+   "x": -560,
+   "y": 1360,
+   "w": 440,
+   "fill": "green",
+   "size": "m",
+   "text": "Excellence at Scale has only 5 nominees, so it skips Phase 1: all 5 advance automatically. Chronometric Innovation has 6, so collectors drop just one."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "WatchVote Design System",
+   "namespace": "watchvote",
+   "artifact": "https://claude.ai/code/artifact/10e63d4e-d12e-4506-a186-499d0c01fe1d",
+   "version": "1794320200-9312",
+   "copiedAt": "2026-12-18T16:03:32Z"
+  }
+ ]
+}
